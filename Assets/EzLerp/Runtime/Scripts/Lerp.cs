@@ -1,4 +1,3 @@
-using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -39,17 +38,46 @@ namespace EzLerp
         {
             return _handler.Position(target, settings);
         }
-        
-        // Un-connected methods
-        public static LerpInstance Position(Transform target, LerpToSettings<Vector3> settings) { return new LerpInstance(); }
-        public static LerpInstance PositionX(Transform target, float destination, float duration, Ease ease = Ease.Linear) { return new LerpInstance(); }
-        public static LerpInstance PositionX(Transform target, LerpBetweenSettings<float> settings) { return new LerpInstance(); }
+
+        public static LerpInstance Position(Transform target, LerpToSettings<Vector3> settings)
+        {
+            return new LerpInstance();
+        }
+
+        public static LerpInstance PositionX(Transform target, float destination, float duration,
+            Ease ease = Ease.Linear)
+        {
+            return _handler.PositionX(target, destination, duration, ease);
+        }
+
+        public static LerpInstance PositionX(Transform target, LerpBetweenSettings<float> settings)
+        {
+            return _handler.PositionX(target, settings);
+        }
         public static LerpInstance PositionX(Transform target, LerpToSettings<float> settings) { return new LerpInstance(); }
-        public static LerpInstance PositionY(Transform target, float destination, float duration, Ease ease = Ease.Linear) { return new LerpInstance(); }
-        public static LerpInstance PositionY(Transform target, LerpBetweenSettings<float> settings) { return new LerpInstance(); }
+
+        public static LerpInstance PositionY(Transform target, float destination, float duration,
+            Ease ease = Ease.Linear)
+        {
+            return _handler.PositionY(target, destination, duration, ease);
+        }
+
+        public static LerpInstance PositionY(Transform target, LerpBetweenSettings<float> settings)
+        {
+            return _handler.PositionY(target, settings);
+        }
         public static LerpInstance PositionY(Transform target, LerpToSettings<float> settings) { return new LerpInstance(); }
-        public static LerpInstance PositionZ(Transform target, float destination, float duration, Ease ease = Ease.Linear) { return new LerpInstance(); }
-        public static LerpInstance PositionZ(Transform target, LerpBetweenSettings<float> settings) { return new LerpInstance(); }
+
+        public static LerpInstance PositionZ(Transform target, float destination, float duration,
+            Ease ease = Ease.Linear)
+        {
+            return _handler.PositionZ(target, destination, duration, ease);
+        }
+
+        public static LerpInstance PositionZ(Transform target, LerpBetweenSettings<float> settings)
+        {
+            return _handler.PositionZ(target, settings);
+        }
         public static LerpInstance PositionZ(Transform target, LerpToSettings<float> settings) { return new LerpInstance(); }
         #endregion
         
@@ -62,10 +90,22 @@ namespace EzLerp
         #endregion
         
         #region Rotation - 12 Methods
-        public static LerpInstance Rotation(Transform target, Quaternion destination, float duration, Ease ease = Ease.Linear) { return new LerpInstance(); }
-        public static LerpInstance Rotation(Transform target, LerpBetweenSettings<Quaternion> settings) { return new LerpInstance(); }
+
+        public static LerpInstance Rotation(Transform target, Quaternion destination, float duration, Ease ease = Ease.Linear)
+        {
+            return _handler.Rotation(target, destination, duration, ease);
+        }
+
+        public static LerpInstance Rotation(Transform target, LerpBetweenSettings<Quaternion> settings)
+        {
+            return _handler.Rotation(target, settings);
+        }
         public static LerpInstance Rotation(Transform target, LerpToSettings<Quaternion> settings) { return new LerpInstance(); }
-        public static LerpInstance RotationX(Transform target, float destination, float duration, Ease ease = Ease.Linear) { return new LerpInstance(); }
+
+        public static LerpInstance RotationX(Transform target, float destination, float duration, Ease ease = Ease.Linear)
+        {
+            return new LerpInstance();
+        }
         public static LerpInstance RotationX(Transform target, LerpBetweenSettings<float> settings) { return new LerpInstance(); }
         public static LerpInstance RotationX(Transform target, LerpToSettings<float> settings) { return new LerpInstance(); }
         public static LerpInstance RotationY(Transform target, float destination, float duration, Ease ease = Ease.Linear) { return new LerpInstance(); }

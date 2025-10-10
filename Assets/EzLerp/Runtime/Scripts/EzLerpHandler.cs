@@ -15,45 +15,61 @@ public class EzLerpHandler : MonoBehaviour
     {
         return Position(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
     }
-
     public LerpInstance PositionX(Transform target, float destination, float duration, Ease ease = Ease.Linear)
     {
         return PositionX(target, target.position.x, destination, duration, ease);
     }
-
     public LerpInstance PositionX(Transform target, LerpBetweenSettings<float> settings)
     {
         return PositionX(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
     }
-
     public LerpInstance PositionY(Transform target, float destination, float duration, Ease ease = Ease.Linear)
     {
         return PositionY(target, target.position.y, destination, duration, ease);
     }
-
     public LerpInstance PositionY(Transform target, LerpBetweenSettings<float> settings)
     {
         return PositionY(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
     }
-
     public LerpInstance PositionZ(Transform target, float destination, float duration, Ease ease = Ease.Linear)
     {
         return PositionZ(target, target.position.z, destination, duration, ease);
     }
-
     public LerpInstance PositionZ(Transform target, LerpBetweenSettings<float> settings)
     {
         return PositionZ(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
     }
-    
     public LerpInstance Rotation(Transform target, Quaternion destination, float duration, Ease ease = Ease.Linear)
     {
         return Rotation(target, target.rotation, destination, duration, ease);
     }
-
     public LerpInstance Rotation(Transform target, LerpBetweenSettings<Quaternion> settings)
     {
         return Rotation(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
+    }
+    public LerpInstance RotationX(Transform target, float destination, float duration, Ease ease = Ease.Linear)
+    {
+        return RotationX(target, target.rotation.eulerAngles.x, destination, duration, ease);
+    }
+    public LerpInstance RotationX(Transform target, LerpBetweenSettings<float> settings)
+    {
+        return RotationX(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
+    }
+    public LerpInstance RotationY(Transform target, float destination, float duration, Ease ease = Ease.Linear)
+    {
+        return RotationY(target, target.rotation.eulerAngles.y, destination, duration, ease);
+    }
+    public LerpInstance RotationY(Transform target, LerpBetweenSettings<float> settings)
+    {
+        return RotationY(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
+    }
+    public LerpInstance RotationZ(Transform target, float destination, float duration, Ease ease = Ease.Linear)
+    {
+        return RotationZ(target, target.rotation.eulerAngles.z, destination, duration, ease);
+    }
+    public LerpInstance RotationZ(Transform target, LerpBetweenSettings<float> settings)
+    {
+        return RotationZ(target, settings.InitialValue, settings.FinalValue, settings.Duration, settings.Ease);
     }
     #endregion
     
@@ -89,21 +105,18 @@ public class EzLerpHandler : MonoBehaviour
         lerpInstance.Initialize(StartCoroutine(_LocalPosition(lerpInstance, target, origin, destination, duration, ease,onStart, onEnd)), this);
         return lerpInstance;
     }
-
     private LerpInstance LocalPositionX(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
     {
         LerpInstance lerpInstance = new LerpInstance();
         lerpInstance.Initialize(StartCoroutine(_LocalPositionX(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
         return lerpInstance;
     }
-    
     private LerpInstance LocalPositionY(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
     {
         LerpInstance lerpInstance = new LerpInstance();
         lerpInstance.Initialize(StartCoroutine(_LocalPositionY(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
         return lerpInstance;
     }
-    
     private LerpInstance LocalPositionZ(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
     {
         LerpInstance lerpInstance = new LerpInstance();
@@ -117,7 +130,113 @@ public class EzLerpHandler : MonoBehaviour
         lerpInstance.Initialize(StartCoroutine(_Rotation(lerpInstance, target, origin, destination, duration, ease,onStart, onEnd)), this);
         return lerpInstance;
     }
+    private LerpInstance RotationX(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_RotationX(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance RotationY(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_RotationY(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance RotationZ(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_RotationZ(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
 
+    private LerpInstance LocalRotation(Transform target, Quaternion origin, Quaternion destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalRotation(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance LocalRotationX(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalRotationX(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance LocalRotationY(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalRotationY(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance LocalRotationZ(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalRotationZ(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+
+    private LerpInstance LocalScale(Transform target, Vector3 origin, Vector3 destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalScale(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance LocalScaleX(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalScaleX(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance LocalScaleY(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalScaleY(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance LocalScaleZ(Transform target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_LocalScaleZ(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+
+    private LerpInstance Color(Graphic target, Color origin, Color destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_Color(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance Color(SpriteRenderer target, Color origin, Color destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_Color(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance Color(Shadow target, Color origin, Color destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_Color(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+
+    private LerpInstance Alpha(Graphic target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_Alpha(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance Alpha(SpriteRenderer target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_Alpha(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    private LerpInstance Alpha(Shadow target, float origin, float destination, float duration, Ease ease = Ease.Linear, UnityEvent onStart = null, UnityEvent onEnd = null)
+    {
+        LerpInstance lerpInstance = new LerpInstance();
+        lerpInstance.Initialize(StartCoroutine(_Alpha(lerpInstance, target, origin, destination, duration, ease, onStart, onEnd)), this);
+        return lerpInstance;
+    }
+    
     #endregion
     
     #region Lerp Coroutines
